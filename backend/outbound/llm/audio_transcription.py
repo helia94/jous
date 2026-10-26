@@ -1,12 +1,15 @@
 import os
-from openai import OpenAI
+
+from backend.outbound.llm.llm_client import make_openai_client
 
 DEFAULT_TRANSCRIPTION_MODEL = os.environ.get("OPENAI_TRANSCRIPTION_MODEL", "whisper-1")
 
 
 class AudioTranscriptionClient:
     def __init__(self):
-        self.client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+        # Instantiated at import time (see bottom of file), so required=False
+        # keeps the app booting; the call fails instead if nothing is configured.
+        self.client = make_openai_client(required=False)
 
     def transcribe(self, file_obj, filename, mimetype=None, language=None):
         kwargs = {

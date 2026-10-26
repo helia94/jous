@@ -1,7 +1,8 @@
-from openai import OpenAI, OpenAIError
+from openai import OpenAIError
 import os
 
 from backend.outbound.alerts import send_openai_model_alert
+from backend.outbound.llm.llm_client import make_openai_client
 from backend.outbound.llm.llm_interface import LLMInterface
 
 model_list = [
@@ -15,12 +16,11 @@ model_list = [
 
 class GPT(LLMInterface):
     def __init__(self, model_name: str | None = None):
-        # Fall back to a placeholder so the app can boot without an OpenAI key
-        # (self-hosted instances without AI features); API calls will then fail
+        # Cloudflare AI Gateway (CF_AIG_BASE, CF_AIG_TOKEN) or direct OPENAI_API_KEY,
+        # see llm_client.py. required=False keeps the app booting without any key
+        # (self-hosted instances without AI features); API calls then fail
         # gracefully in get_response instead of crashing at startup.
-        self.client = client = OpenAI(
-            api_key=os.environ.get("OPENAI_API_KEY") or "not-configured",
-        )
+        self.client = make_openai_client(required=False)
         self.model_name = model_name or os.environ.get("OPENAI_CHAT_MODEL", "gpt-4o")
 
     def get_response(self, prompt: str) -> str:

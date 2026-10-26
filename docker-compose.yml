@@ -27,6 +27,8 @@ services:
       dockerfile: Dockerfile-dev
     environment:
       - FLASK_ENV=docker
+      - CF_AIG_BASE=${CF_AIG_BASE}
+      - CF_AIG_TOKEN=${CF_AIG_TOKEN}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - CELERY_BROKER_URL=redis://redis:6379/0
       - CELERY_RESULT_BACKEND=redis://redis:6379/0
@@ -47,6 +49,8 @@ services:
     restart: always
     environment:
       - FLASK_ENV=docker
+      - CF_AIG_BASE=${CF_AIG_BASE}
+      - CF_AIG_TOKEN=${CF_AIG_TOKEN}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - CELERY_BROKER_URL=redis://redis:6379/0
       - CELERY_RESULT_BACKEND=redis://redis:6379/0
