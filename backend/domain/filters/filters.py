@@ -7,7 +7,7 @@ from backend.domain.filters.level import levels, level_names
 from backend.domain.filters.occasion import occasions, occasion_names
 from backend.domain.filters.level_evaluator import LevelEvaluator
 from backend.domain.filters.occasion_evaluator import OccasionEvaluator
-from backend.outbound.llm.gpt import GPT
+from backend.outbound.llm.gpt import CHEAP_MODEL, GPT
 from backend.tests.test_llm import TestLMM
 
 
@@ -16,7 +16,7 @@ env = os.environ.get("FLASK_ENV", "dev")
 if env == "test":
     llm = TestLMM()
 else:
-    llm = GPT()
+    llm = GPT(model_name=CHEAP_MODEL)  # level/occasion classification: cheap model is enough
 
 @dataclass
 class Filter:
