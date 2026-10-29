@@ -29,6 +29,10 @@ logging.basicConfig(
     level=logging.INFO
 )
 logger = logging.getLogger(__name__)
+# python-telegram-bot sends through httpx, which logs every request URL at INFO,
+# and Telegram URLs contain the bot token. Keep those loggers at WARNING.
+for _name in ("httpx", "httpcore"):
+    logging.getLogger(_name).setLevel(logging.WARNING)
 
 
 class UserDataManager:
