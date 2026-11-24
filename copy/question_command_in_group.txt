@@ -1,0 +1,24 @@
+# Why /question stopped working in the group (Telegram privacy mode, 2 bots)
+
+Source: https://core.telegram.org/bots/features  (section "Privacy Mode")
+Quote:
+  "By default, all bots added to groups run in Privacy Mode and only see relevant
+   messages and commands:
+     - Commands explicitly meant for them (e.g., /command@this_bot).
+     - General commands (e.g. /start) if the bot was the last bot to send a message
+       to the group.
+     - Inline messages sent via the bot.
+     - Replies to any messages implicitly or explicitly meant for this bot."
+  "Privacy mode is enabled by default for all bots, except bots that were added to a
+   group as admins (bot admins always receive all messages)."
+
+# Option 1 (no changes): address the command to Jous explicitly
+/question@jous_app_bot
+
+# Option 2 (no code): make Jous a group admin
+Group info -> Administrators -> Add Admin -> Jous
+(admins receive every message, so bare /question always reaches it)
+
+# Option 3: turn off privacy mode for Jous in @BotFather, then remove and re-add it
+/setprivacy  -> pick Jous -> Disable
+then remove Jous from the group and add it back (required for the change to apply)

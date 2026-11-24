@@ -1,0 +1,19 @@
+=== 1. Comment for jankeck.com/conversation-starter-cards/ (post under your name) ===
+Great list, thank you. One addition that is not a deck but scratches the same itch: Jous
+(https://jous.app/conversation-cards) is a free, open-source web app with 1,600+ conversation
+cards, drawn at random. No account, no app install, and anyone can add questions. I built it
+because I kept running out of cards in the boxed decks. Might fit as the "online / free" entry.
+
+=== 2. Email to gamenightmastery.com/contact-us/ ===
+Subject: A free, online entry for your "Best Conversation Cards" post
+
+Hi, I read your best conversation cards roundup. Every entry is a paid physical deck, so readers
+who want to try the format before buying have nowhere to go. Jous (https://jous.app/conversation-cards)
+is a free, open-source web app with 1,600+ conversation cards drawn at random, no signup.
+If you think it fits as a "free / online" mention, here is the link. Happy to answer questions.
+Helia
+
+=== 3. AlternativeTo (you, account needed) ===
+Add app: name Jous, URL https://jous.app, tagline "Open-source conversation cards, 1,600+ random
+questions, free, no signup", platforms: Web, license: Open Source (MIT),
+alternatives to: We're Not Really Strangers, TableTopics, Party Qs, Big Talk, Deeper Talks.

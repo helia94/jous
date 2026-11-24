@@ -1,0 +1,24 @@
+# Jous SEO — ONE remaining 30-second task   (updated 2026-08-31, night)
+
+The weekly SEO routine works end to end except: the cloud sandbox may not open connections
+to jous.app (its network allowlist doesn't include it). No API for this — it is a 4-click UI setting,
+and involves no keys or secrets:
+
+  1. Open https://claude.ai/code
+  2. In the row just above the message box, click the small cloud icon (it shows the
+     environment name, "Default")
+  3. Hover over "Default" and click the settings (gear) icon
+  4. Find the "Network access" dropdown  ->  choose "Custom"
+     In "Allowed domains" add one line:
+        jous.app
+     (keep the trusted defaults included if there is a checkbox for that)
+  5. Save.
+
+Then tell Claude "network done" — it will trigger a test run and confirm Monday's reports will
+have real data. (Until then the routine still runs Mondays and will keep writing "could not reach
+jous.app" reports — harmless.)
+
+Everything else from earlier checklists: DONE or optional.
+- Routine: https://claude.ai/code/routines/trig_01PC4BQ264knL7SwEkTcE791
+- Backlink PR to watch: https://github.com/awesome-selfhosted/awesome-selfhosted-data/pull/3013
+- Optional: Bing Webmaster "Import from GSC"; Search Console domain-property user add; Chrome extension.

@@ -1,0 +1,13 @@
+# Fix for the Railway memory bill: cap Celery prefork processes on jous-worker.
+# Celery with no --concurrency flag spawns one process per host CPU core.
+# On Railway the worker saw 32+ cores (logs show ForkPoolWorker-32), so ~32 Python
+# processes x ~80 MB each = ~2.5 GB held 24/7 = ~$26/month at $10/GB-month.
+
+# Option A: edit Procfile in ~/Desktop/dev-helia/jous, worker line becomes:
+worker: celery --app backend.outbound.queue.tasks.translation_task.celery worker --loglevel=info --concurrency=2 --max-tasks-per-child=200
+
+# Then redeploy the worker:
+cd ~/Desktop/dev-helia/jous && railway redeploy --service jous-worker
+
+# Verify after a few minutes (avg memory should drop to ~0.2 GB):
+railway logs --service jous-worker | grep -m1 ForkPoolWorker
